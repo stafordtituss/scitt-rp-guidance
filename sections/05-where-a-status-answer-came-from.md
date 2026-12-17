@@ -26,6 +26,8 @@ The SAG-CTR trust withdrawal cases show the split. All three have a signed withd
 
 Case 8 must not be read as a violation: it says who withdrew trust, and that the order cannot be established. *Cases 4 and 8 rerun by Xinghua Zhao at amep 6a6ab19 (Windows, Node 24, CPython 3.13); both reference verifiers agree with each other and with the committed results.*
 
+Xinghua Zhao also ran this distinction as rows, with the gating answer, `withdrawal_source` and blame as three separate outputs: 8/8, including cases 3, 4 and 8 as written, and absent and `not-applicable` come out different. To rerun it: [`withdrawal_source_check.py`](https://github.com/SynomosAI/open-review-bench/blob/bb9b4eaa34c46698b90a9b7b171fb0aed1185052/staford-scitt-20261217/withdrawal_source_check.py) (expected final line: `withdrawal-source: 8/8`). It is a transcription of 5.4 and the three rows, not a SCITT implementation run.
+
 **5.5 What the result records.** For every status answer used: the source kind; who operates the source; the instant at which its answer was current; and the digest of the statement, entry or inclusion proof relied on. Where a withdrawal was relied on, also `withdrawal_source` (5.4).
 
 Section 5 answers *who says it*, section 3 *as of when*, and section 4 *whether it can be shown to have come after*. A result needs all three.
